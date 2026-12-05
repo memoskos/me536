@@ -17,21 +17,21 @@ Public Agent Skills package for **ME 536 (Design of Intelligent Machines)** cove
 Clone the repository and install globally or into `/content`:
 
 ```python
-!git clone https://github.com/memoskos/me536-antigravity-skills.git /content/me536-antigravity-skills
-!bash /content/me536-antigravity-skills/install_skills.sh --global
+!git clone https://github.com/memoskos/me536.git /content/me536
+!bash /content/me536/install_skills.sh --global
 ```
 
 Or install into a specific workspace directory:
 
 ```python
-!bash /content/me536-antigravity-skills/install_skills.sh --workspace /content
+!bash /content/me536/install_skills.sh --workspace /content
 ```
 
 ## Local Installation (macOS / Linux)
 
 ```bash
-git clone https://github.com/memoskos/me536-antigravity-skills.git
-cd me536-antigravity-skills
+git clone https://github.com/memoskos/me536.git
+cd me536
 bash install_skills.sh --global
 ```
 
