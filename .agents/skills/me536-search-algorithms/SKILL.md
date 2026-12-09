@@ -13,12 +13,25 @@ When reproducing or checking the Week 9 grid-search examples (5x5 grid):
   - `START = (4, 2)`, `GOAL = (1, 4)`
   - `BLOCKED = {(2,3), (3,3), (4,3)}`
   - `COST2 = {(1,2), (1,3), (2,2), (3,2), (4,4), (5,1)}` (cost 2.0; all other cells cost 1.0)
-- **Neighbor expansion order:** **4-neighbors, CCW starting from 6 o'clock**:
-  1. Down `(r+1, c)`
-  2. Right `(r, c+1)`
-  3. Up `(r-1, c)`
-  4. Left `(r, c-1)`
+- **Neighbor expansion order:** **4-neighbors (no diagonals), CCW starting from 6 o'clock**:
+  1. Down `(1, 0)` → `(r+1, c)`
+  2. Right `(0, 1)` → `(r, c+1)`
+  3. Up `(-1, 0)` → `(r-1, c)`
+  4. Left `(0, -1)` → `(r, c-1)`
+- **DFS stack detail:** Push neighbors onto the stack in **reverse** `ORDER` (`reversed(list(nbrs(c)))`) so that the first neighbor in `ORDER` is popped and expanded first.
 - **Operator rule:** Successor function `S(x)` must avoid unpassable cells and repeated states.
+
+## Graph Algorithm Traps & Minimax Rules
+
+- **BFS / UCS / A\*:**
+  - **BFS (FIFO):** Guarantees minimum number of steps on unweighted graphs.
+  - **UCS:** Expands by path cost $g(n)$; optimal for non-negative edge costs.
+  - **A\*:** Expands by $f(n) = g(n) + h(n)$. When every step cost is $\ge 1$, **Manhattan distance** is admissible (never overestimates true remaining cost).
+- **Dijkstra:** Works **only** with non-negative edge weights; can return wrong results if any edge weight is negative.
+- **Bellman-Ford:** Handles negative edge weights and detects negative cycles.
+- **Floyd-Warshall:** Computes all-pairs shortest paths between every pair of vertices.
+- **MST (Kruskal / Prim):** On an undirected connected graph, always has exactly $|V| - 1$ edges and minimizes total spanning weight (**not** a shortest-path tree).
+- **Minimax:** In payoff matrix `P`, rows = Player A's actions, columns = Player B's replies, entries = A's payoff. Player A maximizes the worst-case payoff: **maximum of row minima** ($\max_i \min_j P_{i,j}$).
 
 ## Decision Tree: Which Algorithm?
 

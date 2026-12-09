@@ -14,3 +14,14 @@
   - **Path cost (online cost):** Sum of edge/step costs along the returned solution path.
   - **Search cost (offline cost):** Time and memory spent finding the path.
   - **Total cost:** Path cost + Search cost.
+
+## Graph Algorithms & Conceptual Traps
+- **DFS stack order:** Neighbors are pushed in reverse `ORDER` (`down, right, up, left` → pushed `left, up, right, down`) so the first neighbor in `ORDER` is popped and expanded first.
+- **Dijkstra:** Only valid for non-negative edge weights; negative weights can cause incorrect shortest paths.
+- **Bellman-Ford:** Handles negative edge weights and detects negative-weight cycles.
+- **Floyd-Warshall:** Finds all-pairs shortest paths (returns the full $|V| \times |V|$ distance matrix).
+- **MST (Kruskal / Prim):** On an undirected connected graph, always contains exactly $|V| - 1$ edges and minimizes total tree weight (distinct from a shortest-path tree).
+
+## Minimax
+- Payoff matrix $P$: rows = Player A's moves, columns = Player B's responses, entries = Player A's payoff.
+- Player A selects $\arg\max_i \min_j P_{i,j}$ (maximizes the guaranteed minimum payoff across rows).
